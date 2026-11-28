@@ -98,6 +98,24 @@ const steps = [
     text: '請求書をワンポチ作成'
   }
 ]
+
+const screenshots = [
+  {
+    src: '/images/about/dashboard.png',
+    alt: 'InfluBerryのダッシュボード。累計活動案件数と累計入金額を表示している画面',
+    caption: 'ダッシュボード'
+  },
+  {
+    src: '/images/about/projects.png',
+    alt: 'BerryWorkの案件管理画面。総案件数、合計金額、進行中件数を表示している画面',
+    caption: '案件管理'
+  },
+  {
+    src: '/images/about/invoice.png',
+    alt: 'BerryPayの請求書詳細。請求番号、顧客名、消費税と請求合計を表示している画面',
+    caption: '請求書'
+  }
+]
 </script>
 
 <template>
@@ -138,9 +156,20 @@ const steps = [
           あなたはコンテンツ作りに集中できます。
         </p>
         
-        <!-- 画像配置予定エリア（将来実装） -->
-        <div class="berry-card-placeholder">
-          <p class="text-gray-500">アプリスクリーンショット（近日公開）</p>
+        <div class="about-shots" aria-label="アプリ画面">
+          <figure
+            v-for="shot in screenshots"
+            :key="shot.caption"
+            class="about-shot"
+          >
+            <img
+              :src="shot.src"
+              :alt="shot.alt"
+              width="576"
+              height="1024"
+            >
+            <figcaption>{{ shot.caption }}</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -335,13 +364,48 @@ const steps = [
   transform: scale(1.02) translateY(-2px);
 }
 
-.berry-card-placeholder {
-  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-  border-radius: 1rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  border: 2px solid #d1d5db;
-  padding: 2rem;
-  margin-bottom: 2rem;
+.about-shots {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.25rem 0.25rem 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.about-shot {
+  flex: 0 0 78%;
+  max-width: 240px;
+  margin: 0 auto;
+  scroll-snap-align: center;
+}
+
+.about-shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  border: 2px solid #f9a8d4;
+  box-shadow: 0 12px 30px rgba(244, 114, 182, 0.2);
+  background: #ffffff;
+}
+
+.about-shot figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+@media (min-width: 768px) {
+  .about-shots {
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .about-shot {
+    flex: 0 1 220px;
+    margin: 0;
+  }
 }
 
 /* ヘッダータイトル強制カラフル表示 */
