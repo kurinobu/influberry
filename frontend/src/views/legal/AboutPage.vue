@@ -21,6 +21,10 @@ const goHome = () => {
   router.push('/')
 }
 
+const goRegister = () => {
+  router.push({ name: 'Auth', query: { mode: 'register' } })
+}
+
 // アプリ機能一覧
 const features = [
   {
@@ -258,9 +262,9 @@ const screenshots = [
         </div>
         <div>
           <button
-            @click="goHome"
+            @click="goRegister"
             class="bg-white text-pink-500 font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors usage-start-button"
-            aria-label="InfluBerryにログインして案件管理・請求書自動生成SaaSを開始"
+            aria-label="InfluBerryの新規登録を開き、案件管理・請求書自動生成SaaSを開始"
           >
             今すぐ始める
           </button>
@@ -301,7 +305,7 @@ const screenshots = [
       <!-- フッター -->
       <div class="text-center mt-12 py-8">
         <button 
-          @click="goHome"
+          @click="goRegister"
           class="px-8 py-3 text-white rounded-full hover:from-pink-600 hover:to-purple-700 transition-all duration-300 text-lg font-semibold shadow-lg hover:shadow-xl footer-cta-button"
         >
           今すぐInfluBerryを始める

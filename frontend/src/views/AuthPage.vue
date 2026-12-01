@@ -1,16 +1,17 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth.js'
 import LoginForm from '../components/LoginForm.vue'
 import RegisterForm from '../components/RegisterForm.vue'
 import AddToHomePrompt from '@/components/AddToHomePrompt.vue'
 
+const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 
 // 認証フォーム切り替え状態（login or register）
-const authMode = ref('login')
+const authMode = ref(route.query.mode === 'register' ? 'register' : 'login')
 
 // 認証済みの場合はダッシュボードへリダイレクト
 onMounted(async () => {
